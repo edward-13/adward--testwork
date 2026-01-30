@@ -1,0 +1,18 @@
+[Unit]
+Description=Adward RoboMaster Service
+After=network.target video4linux.service
+
+[Service]
+Type=simple
+User=adward
+Group=adward
+
+ExecStart=/home/adward/Desktop/RM_Project/start_rm.sh
+Restart=always
+RestartSec=5
+
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/adward/.Xauthority"
+
+[Install]
+WantedBy=multi-user.target
